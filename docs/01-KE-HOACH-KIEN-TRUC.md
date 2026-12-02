@@ -244,7 +244,7 @@ logs:         { groupId: 1, createdAt: -1 }, { userId: 1, createdAt: -1 },
 ### 3.1 Base URL
 
 ```
-Development:  http://localhost:5000/it4788/
+Development:  http://localhost:5001/it4788/
 Production:   https://<ten-mien-cua-nhom>/it4788/
 ```
 

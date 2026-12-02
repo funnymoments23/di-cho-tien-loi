@@ -1,0 +1,18 @@
+# Phụ thuộc và sản phẩm build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Biến môi trường cục bộ (giữ lại các tệp .env.example)
+.env
+.env.local
+.env.*.local
+
+# IDE và hệ điều hành
+.idea/
+.DS_Store
+Thumbs.db
+
+# Nhật ký
+*.log

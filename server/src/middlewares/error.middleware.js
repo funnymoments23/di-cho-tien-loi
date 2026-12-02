@@ -16,8 +16,12 @@ const errorHandler = (err, req, res, next) => {
     // Trùng khoá unique của MongoDB (thường do 2 request đăng ký cùng lúc).
     // err.code ở đây là mã lỗi số của Mongo, không phải mã response dạng chuỗi.
     if (err.code === 11000) {
-        const field = Object.keys(err.keyPattern || err.keyValue || {})[0];
-        err = fromRC(field === 'username' ? RC.EDIT_USER_USERNAME_EXISTS : RC.REGISTER_EMAIL_EXISTS);
+        // Chỉ email / username mới có mã riêng. Trùng khoá ở collection khác
+        // (thực phẩm, tủ lạnh, mục đi chợ...) trả mã chung thay vì báo nhầm "trùng email".
+        const fields = Object.keys(err.keyPattern || err.keyValue || {});
+        if (fields.includes('username')) err = fromRC(RC.EDIT_USER_USERNAME_EXISTS);
+        else if (fields.includes('email')) err = fromRC(RC.REGISTER_EMAIL_EXISTS);
+        else err = fromRC(RC.DUPLICATE_KEY);
     }
 
     // :id truyền vào không phải ObjectId hợp lệ.

@@ -17,7 +17,6 @@ Bộ request Postman cho toàn bộ API backend (Express + MongoDB) của dự �
    http://localhost:5001/it4788
    ```
 
-   (`server/.env.example` ghi 5000, nhưng file `.env` hiện tại dùng 5001.)
 
 ## 2. Chuẩn bị dữ liệu
 

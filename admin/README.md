@@ -33,10 +33,10 @@ npm run dev                 # http://localhost:5173
 
 ```env
 # Địa chỉ backend đã gồm prefix /it4788.
-VITE_API_URL=http://localhost:5000/it4788
+VITE_API_URL=http://localhost:5001/it4788
 ```
 
-Nếu `server/.env` dùng cổng khác (ví dụ `PORT=5001`) thì sửa `VITE_API_URL` tương ứng.
+Nếu `server/.env` dùng cổng khác (mặc định là `PORT=5001`) thì sửa `VITE_API_URL` tương ứng.
 
 Tạo tài khoản admin ở backend:
 

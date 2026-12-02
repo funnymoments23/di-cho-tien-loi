@@ -174,7 +174,7 @@ cd server
 npm install
 # tạo server/.env gồm PORT, MONGODB_URI và CLOUDINARY_* (xem .env.example)
 npm run seed:admin   # tạo / nâng quyền tài khoản admin theo ADMIN_* trong .env
-npm run dev          # http://localhost:5000/it4788/health
+npm run dev          # http://localhost:5001/it4788/health
 ```
 
 ### Chạy test
@@ -189,8 +189,8 @@ npm test        # 543 test API Auth + Quên mật khẩu + Tài khoản + Nhóm 
 ```bash
 cd admin
 npm install
-# tạo admin/.env: VITE_API_URL=http://localhost:5000/it4788
-# (đổi cổng nếu server/.env dùng PORT khác, ví dụ 5001)
+# tạo admin/.env: VITE_API_URL=http://localhost:5001/it4788
+# (đổi cổng nếu server/.env dùng PORT khác; mặc định là 5001)
 npm run dev     # http://localhost:5173
 ```
 

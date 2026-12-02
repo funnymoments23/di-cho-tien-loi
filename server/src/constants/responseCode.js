@@ -462,6 +462,9 @@ const RESPONSE_CODE = Object.freeze({
       BAD_REQUEST,
       'Không thể thực hiện vì đây là quản trị viên đang hoạt động cuối cùng của hệ thống. Hãy tạo hoặc nâng quyền một quản trị viên khác trước.'
     ),
+    // Trùng khoá unique ở collection bất kỳ mà service chưa bắt riêng
+    // (thường do hai request ghi cùng lúc); xem middlewares/error.middleware.js.
+    DUPLICATE_KEY: def('00412', CONFLICT, 'Dữ liệu này đã tồn tại. Vui lòng tải lại và thử lại.'),
 });
 
 module.exports = RESPONSE_CODE;
