@@ -11,6 +11,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "expiry:check": "node scripts/run-expiry-check.js",
+    "seed": "node scripts/seed-sample-data.js",
+    "seed:reset": "node scripts/seed-sample-data.js --reset",
     "seed:admin": "node scripts/seed-admin.js",
     "seed:user": "node scripts/seed-user.js"
   },

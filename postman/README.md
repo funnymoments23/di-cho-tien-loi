@@ -22,20 +22,28 @@ Bộ request Postman cho toàn bộ API backend (Express + MongoDB) của dự �
 
 ```bash
 cd server
-node scripts/seed-sample-data.js   # tạo nhóm, 2 user, danh mục "Thịt", đơn vị "kg", thực phẩm mẫu
-node scripts/seed-admin.js         # tạo tài khoản admin từ ADMIN_* trong .env (cho thư mục 10)
+npm run seed                # user, nhóm, danh mục/đơn vị, thực phẩm, tủ lạnh, đi chợ, bữa ăn, công thức, báo cáo, log
+npm run seed:admin          # tạo tài khoản admin từ ADMIN_* trong .env (cho thư mục 10)
 npm run dev
 ```
+
+Muốn xóa dữ liệu mẫu cũ rồi tạo lại: `npm run seed:reset`.
+
+Thực phẩm và tài khoản mẫu đã có ảnh online (TheMealDB cho nguyên liệu,
+pravatar cho avatar) nên app hiển thị ảnh ngay, không cần upload.
 
 Tài khoản mẫu do seed tạo (đã xác minh email, đăng nhập được ngay):
 
 | Email | Mật khẩu | Username | Vai trò |
 |---|---|---|---|
+| `admin.sample@example.com` | `Matkhau@123` | `admin.sample` | Admin mẫu |
 | `an.nguyen@example.com` | `Matkhau@123` | `annguyen` | Trưởng nhóm |
 | `binh.tran@example.com` | `Matkhau@123` | `binhtran` | Thành viên |
+| `chi.le@example.com` | `Matkhau@123` | `chile` | User chưa có nhóm |
 
 Environment đã điền sẵn tài khoản `an.nguyen@example.com`. Muốn test API quản trị,
-đổi `email`/`password` sang tài khoản admin do `seed-admin.js` tạo.
+dùng `admin.sample@example.com` (do `npm run seed` tạo) hoặc tài khoản admin do
+`npm run seed:admin` tạo theo `ADMIN_*` trong `.env`.
 
 Nếu **không** chạy seed: chạy *Đăng ký → Xác minh email → Đăng nhập*, rồi tạo
 danh mục/đơn vị bằng tài khoản admin trước khi tạo thực phẩm.

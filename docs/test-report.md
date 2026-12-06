@@ -1,10 +1,10 @@
 # Báo cáo kiểm thử — nhóm API Auth, Quên mật khẩu, Tài khoản, Nhóm, Danh mục, Đơn vị, Quản trị người dùng, Thực phẩm, Tủ lạnh, Đi chợ, Bữa ăn, Công thức, Báo cáo & Cron/Push
 
-- **Ngày chạy:** 29/10/2026 (bổ sung nhóm API Quản trị người dùng)
+- **Ngày chạy:** 29/10/2026 (bổ sung nhóm API Quản trị người dùng; cập nhật 06/12/2026 với 5 test seed dữ liệu mẫu)
 - **Phạm vi:** 6 endpoint Auth + 2 endpoint Quên mật khẩu + 5 endpoint Tài khoản + 6 endpoint Nhóm + 4 endpoint Danh mục + 4 endpoint Đơn vị + 5 endpoint Quản trị người dùng + 5 endpoint Thực phẩm + 5 endpoint Tủ lạnh + 8 endpoint Đi chợ + 5 endpoint Bữa ăn + 4 endpoint Công thức + 5 endpoint Báo cáo (`server/src/routes/user.route.js`, `group.route.js`, `admin.route.js`, `food.route.js`, `fridge.route.js`, `shopping.route.js`, `meal.route.js`, `recipe.route.js`, `report.route.js`) + endpoint health + rate limit
 - **Công cụ:** Jest 30.5.2, Supertest 7.3.1, mongodb-memory-server 11.3.0
 - **Môi trường:** Windows, Node.js v24.11.0, MongoDB in-memory 8.2.6
-- **Kết quả:** **543/543 test PASS**, 22 test suite, ~62 giây (sau khi binary Mongo đã tải sẵn)
+- **Kết quả:** **557/557 test PASS**, 24 test suite, ~52 giây (sau khi binary Mongo đã tải sẵn)
 
 ## Cách chạy
 
@@ -25,6 +25,7 @@ Cấu hình: [`server/jest.config.js`](../server/jest.config.js), biến môi tr
 [`server/tests/admin-user.test.js`](../server/tests/admin-user.test.js),
 [`server/tests/logs.test.js`](../server/tests/logs.test.js),
 [`server/tests/seed-admin.test.js`](../server/tests/seed-admin.test.js),
+[`server/tests/seed-sample-data.test.js`](../server/tests/seed-sample-data.test.js),
 [`server/tests/hardening.test.js`](../server/tests/hardening.test.js),
 [`server/tests/delete-paths.test.js`](../server/tests/delete-paths.test.js),
 [`server/tests/pagination.test.js`](../server/tests/pagination.test.js),
@@ -1060,6 +1061,16 @@ Ghi chú nhóm Quản trị người dùng:
 | S7 | Thiếu/sai email, thiếu/sai mật khẩu | Báo lỗi rõ ràng | PASS |
 | S8 | Tên/username sai độ dài | Báo lỗi rõ ràng | PASS |
 | S9 | Chuẩn hoá input | Email chữ thường, trim tên/username | PASS |
+
+### Script seed dữ liệu mẫu (`tests/seed-sample-data.test.js`) — 5/5
+
+| # | Case | Kỳ vọng | Kết quả |
+|---|---|---|---|
+| SS1 | Seed lần đầu | Đủ 12 collection có dữ liệu; 5 user mẫu, 2 nhóm; mọi thực phẩm và user mẫu có URL ảnh | PASS |
+| SS2 | Chạy seed lần 2 | Số bản ghi từng collection không đổi (idempotent) | PASS |
+| SS3 | Đăng nhập + báo cáo | User mẫu đăng nhập được; overview có dữ liệu mua sắm/tiêu thụ/lãng phí/tủ lạnh | PASS |
+| SS4 | Chặn production | `NODE_ENV=production` và không có `SEED_ALLOW_PROD` → báo lỗi, không ghi DB | PASS |
+| SS5 | Reset | Chỉ xóa user/nhóm seed; giữ user khác và `Category`/`Unit` toàn cục | PASS |
 
 ### Sửa lỗi toàn vẹn & bảo mật (`tests/hardening.test.js`) — 5/5
 

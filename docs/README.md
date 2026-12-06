@@ -143,7 +143,8 @@ di-cho-tien-loi/
   - Ghi log không làm hỏng nghiệp vụ chính: lỗi ghi log chỉ in cảnh báo, response vẫn thành công.
 - **Phân trang danh sách** — `GET /food`, `/food/search`, `/fridge`, `/shopping`, `/shopping/task`, `/meal`, `/recipe` nhận thêm `?page=&limit=` (limit 1–100). Khi có tham số, `data` là `{ items, total, page, limit, totalPages }`; không truyền thì giữ nguyên response mảng cũ để tương thích client.
 - **Tạo tài khoản admin** (`scripts/seed-admin.js`) — `npm run seed:admin` tạo mới hoặc nâng quyền tài khoản theo `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `ADMIN_USERNAME` trong `.env`; tài khoản đã có được giữ `groupId`/`deviceToken` và được mở khoá, đặt lại mật khẩu, gán `role = admin`.
-- **Kiểm thử tự động**: 543 test (Auth + Quên mật khẩu + Tài khoản + Nhóm + Danh mục + Đơn vị + Quản trị người dùng + Nhật ký + Thực phẩm + Tủ lạnh + Đi chợ + Bữa ăn + Công thức + Báo cáo + rate limit + cron/push + seed admin + hardening), hiện **543/543 pass** — xem [báo cáo kiểm thử](test-report.md).
+- **Dữ liệu mẫu cho dev/demo** (`scripts/seed-sample-data.js`) — `npm run seed` upsert đủ 12 collection (user, nhóm, danh mục, đơn vị, thực phẩm, tủ lạnh, lịch sử tủ, bữa ăn, công thức, đi chợ, task, nhật ký), chạy lại không tạo trùng; `npm run seed:reset` xóa dữ liệu seed cũ rồi seed lại. Script chặn `NODE_ENV=production` trừ khi đặt `SEED_ALLOW_PROD=true`, giữ `Category`/`Unit` toàn cục và dùng mật khẩu chung `Matkhau@123` (đổi bằng `SEED_SAMPLE_PASSWORD`). 17 thực phẩm và 5 tài khoản mẫu có sẵn ảnh online (TheMealDB cho nguyên liệu, pravatar cho avatar) nên mobile hiển thị được ngay, không cần upload.
+- **Kiểm thử tự động**: 557 test (Auth + Quên mật khẩu + Tài khoản + Nhóm + Danh mục + Đơn vị + Quản trị người dùng + Nhật ký + Thực phẩm + Tủ lạnh + Đi chợ + Bữa ăn + Công thức + Báo cáo + rate limit + cron/push + seed admin + seed dữ liệu mẫu + hardening), hiện **557/557 pass** — xem [báo cáo kiểm thử](test-report.md).
 
 ### Đã làm — mobile (`mobile/`)
 
@@ -173,6 +174,8 @@ di-cho-tien-loi/
 cd server
 npm install
 # tạo server/.env gồm PORT, MONGODB_URI và CLOUDINARY_* (xem .env.example)
+npm run seed         # dữ liệu mẫu đầy đủ cho dev/demo (upsert, chạy lại không trùng)
+npm run seed:reset   # xóa dữ liệu seed cũ rồi seed lại
 npm run seed:admin   # tạo / nâng quyền tài khoản admin theo ADMIN_* trong .env
 npm run dev          # http://localhost:5001/it4788/health
 ```
@@ -181,7 +184,7 @@ npm run dev          # http://localhost:5001/it4788/health
 
 ```bash
 cd server
-npm test        # 543 test API Auth + Quên mật khẩu + Tài khoản + Nhóm + Danh mục + Đơn vị + Quản trị người dùng + Nhật ký + Thực phẩm + Tủ lạnh + Đi chợ + Bữa ăn + Công thức + Báo cáo + rate limit + cron/push + seed admin + hardening, dùng MongoDB in-memory, không cần .env
+npm test        # 557 test API Auth + Quên mật khẩu + Tài khoản + Nhóm + Danh mục + Đơn vị + Quản trị người dùng + Nhật ký + Thực phẩm + Tủ lạnh + Đi chợ + Bữa ăn + Công thức + Báo cáo + rate limit + cron/push + seed admin + hardening, dùng MongoDB in-memory, không cần .env
 ```
 
 ### Chạy web quản trị
@@ -227,7 +230,7 @@ Lưu ý: `render.yaml` không chứa secret thật; các biến `sync: false` s�
 |---|---|
 | [01 – Kế hoạch & Kiến trúc](01-KE-HOACH-KIEN-TRUC.md) | Kiến trúc hệ thống, thiết kế database, cấu trúc thư mục, danh sách màn hình, lộ trình 8 tuần, phân công |
 | [02 – Rà soát đặc tả API](02-GOP-Y-DAC-TA-API.md) | 17 lỗi phát hiện trong mô tả API của đề và đề xuất sửa đổi (phần tính điểm cộng) |
-| [Báo cáo kiểm thử](test-report.md) | 543 test API Auth + Quên mật khẩu + Tài khoản + Nhóm + Danh mục + Đơn vị + Quản trị người dùng + Nhật ký + Thực phẩm + Tủ lạnh + Đi chợ + Bữa ăn + Công thức + Báo cáo + cron/push + seed admin + hardening: ma trận case, kết quả, phát hiện và cách chạy |
+| [Báo cáo kiểm thử](test-report.md) | 557 test API Auth + Quên mật khẩu + Tài khoản + Nhóm + Danh mục + Đơn vị + Quản trị người dùng + Nhật ký + Thực phẩm + Tủ lạnh + Đi chợ + Bữa ăn + Công thức + Báo cáo + cron/push + seed admin + hardening: ma trận case, kết quả, phát hiện và cách chạy |
 
 ## Bắt đầu
 
