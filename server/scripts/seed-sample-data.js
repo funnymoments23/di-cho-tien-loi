@@ -86,7 +86,9 @@ const SAMPLE_USERS = [
     role: 'user',
     gender: 'male',
     birthday: '1996-03-12',
-    avatar: avatarImage('an.nguyen@example.com'),
+    avatar:
+      'https://res.cloudinary.com/ddilipah/image/upload/v1793692027/di-cho-tien-loi/avatars/z9cli5vns6ao2ymq4raq.jpg',
+    avatarPublicId: 'di-cho-tien-loi/avatars/z9cli5vns6ao2ymq4raq',
     group: 'family',
   },
   {
@@ -452,6 +454,7 @@ const seedSample = async ({ reset = false } = {}) => {
           gender: def.gender ?? null,
           birthday: def.birthday ? new Date(`${def.birthday}T00:00:00.000Z`) : null,
           avatar: def.avatar ?? null,
+          avatarPublicId: def.avatarPublicId ?? null,
           groupId: null,
         },
       },
